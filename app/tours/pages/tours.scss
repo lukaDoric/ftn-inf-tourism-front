@@ -1,0 +1,696 @@
+@import '../../styles/global.scss';
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+  color: #1d1d1d;
+}
+
+h2, h3, h4 {
+  color: #1d1d1d;
+  font-weight: 500;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: #3a3a3a;
+  margin: 15px 0;
+}
+
+table {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 60px auto;
+  border-collapse: collapse;
+  background: $color-white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background: $color-primary;
+  color: white;
+  padding: 30px 22px;
+  text-align: center;
+  font-size: 14px;
+  
+  &:nth-child(1) { width: 15%; } 
+  &:nth-child(2) { width: 25%; } 
+  &:nth-child(3) { width: 10%; } 
+  &:nth-child(4) { width: 15%; } 
+  &:nth-child(5) { width: 12%; } 
+  &:nth-child(6) { width: 8%; }  
+  &:nth-child(7) { width: 8%; }  
+}
+
+td {
+  padding: 24px 18px;
+  border-bottom: 1px solid #e5e5e5;
+  color: $color-gray-900;
+  background: white;
+  vertical-align: top;
+  text-align: center;
+  
+  &:nth-child(2) {
+    word-wrap: break-word;
+    max-width: 300px;
+  }
+  
+  // Stilovi za dugmiće u tabeli
+  button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #e1f0e8;
+}
+
+// Edit i Delete dugmad u tabeli
+.edit-btn {
+  background: $color-warning;
+  color: #1b1b1b;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  
+  &:hover {
+    background: darken($color-warning, 10%);
+  }
+}
+
+.delete-btn {
+  background: $color-accent;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  
+  &:hover {
+    background: darken($color-accent, 10%);
+  }
+}
+
+// Forma za dodavanje ture
+#addTour {
+  max-width: 550px;
+  background: $color-white;
+  margin: 30px auto;
+  padding: 35px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  
+  h3 {
+    color: $color-primary;
+    margin-bottom: 15px;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  
+  label {
+    color: $color-primary-dark;
+    font-weight: 600;
+  }
+  
+  input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #c8c8c8;
+    font-size: 14px;
+    
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px rgba($color-primary, 0.25);
+    }
+  }
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+// Dugmad za turu
+#addTourBtn,
+#updateTourBtn,
+#publishTourBtn {
+  background: $color-primary;
+  color: white;
+  
+  &:hover {
+    background: $color-primary-dark;
+  }
+  
+  &:disabled {
+    background: #9bb9a5;
+    cursor: not-allowed;
+  }
+}
+
+// Description counter
+#descriptionCounter {
+  font-size: 13px;
+  color: $color-gray-600;
+  text-align: right;
+  margin-top: 4px;
+}
+
+// Key Points sekcija
+#keyPointsSection {
+  background: $color-white;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  
+  h3 {
+    color: $color-primary;
+  }
+}
+
+// Dugme za dodavanje key pointa
+#addKeyPointBtn {
+  background: $color-primary;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+  
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+// Forma za key point
+#keyPointForm {
+  margin-top: 20px;
+  background: #e1f0e8;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #c8ddd0;
+  
+  h4 {
+    color: $color-primary-dark;
+    margin-bottom: 12px;
+  }
+  
+  label {
+    color: $color-primary-dark;
+    font-weight: 600;
+    display: block;
+    margin-top: 10px;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #c8c8c8;
+    font-size: 14px;
+    margin-top: 4px;
+    
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px rgba($color-primary, 0.25);
+    }
+  }
+  
+  #keyPointError {
+    background: rgba($color-danger, 0.1);
+    padding: 10px;
+    border-radius: 6px;
+    color: $color-danger;
+    margin-top: 10px;
+    border: 1px solid $color-danger;
+  }
+}
+
+#saveKeyPointBtn {
+  background: $color-success;
+  color: white;
+  
+  &:hover {
+    background: darken($color-success, 10%);
+  }
+}
+
+#cancelKeyPointBtn {
+  background: $color-accent;
+  color: white;
+  
+  &:hover {
+    background: darken($color-accent, 10%);
+  }
+}
+
+// Key Points kontejner (grid)
+#keyPointsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+// Key Point kartica
+.keypoint-card {
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  color: $color-gray-900;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+  display: flex;
+  flex-direction: column;
+  
+  h4 {
+    font-weight: 600;
+    color: $color-primary;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    font-size: 14px;
+    color: $color-gray-700;
+    margin-bottom: 6px;
+  }
+  
+  .keypoint-image {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 8px 0;
+  }
+  
+  .deleteKeyPointBtn {
+    background: $color-accent;
+    color: white;
+    border-radius: 6px;
+    padding: 6px 10px;
+    width: 100%;
+    margin-top: auto;
+    
+    &:hover {
+      background: darken($color-accent, 10%);
+    }
+  }
+}
+
+// Status (ako treba)
+#publishStatus {
+  background: #e1f0e8;
+  padding: 12px;
+  border-radius: 8px;
+  color: $color-primary-dark;
+  margin-bottom: 15px;
+  border: 1px solid #c8ddd0;
+}
+
+// Modal (ako koristiš za potvrde)
+#modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.30);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#modalContent {
+  background: white;
+  width: 420px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+  color: black;
+}
+
+#closeModalBtn {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  background: $color-accent;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  &:hover {
+    background: darken($color-accent, 10%);
+  }
+}
+
+// ==================== TURISTA VIEW - KARTICE ====================
+
+.tour-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto;
+  padding: 20px;
+  background: $color-white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 1400px;
+
+  .sort-controls, .pagination-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    label {
+      font-weight: 600;
+      color: $color-primary-dark;
+      margin-right: 5px;
+    }
+
+    select {
+      padding: 10px 14px;
+      border: 1px solid $color-gray-400;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      background: $color-white;
+      color: $color-gray-900;
+      transition: all 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+      }
+
+      &:hover {
+        border-color: $color-primary-light;
+      }
+    }
+  }
+}
+
+#toursCardsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  margin: 30px auto;
+  max-width: 1400px;
+  
+  // Ako nema tura
+  > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: $color-gray-600;
+    font-size: 18px;
+    padding: 40px;
+    background: $color-white;
+    border-radius: 12px;
+  }
+}
+
+.tour-card {
+  background: $color-white;
+  border: 1px solid $color-gray-300;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-color: $color-primary-light;
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: $color-primary;
+    font-size: 1.5em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .tour-description {
+    color: $color-gray-700;
+    line-height: 1.7;
+    margin: 15px 0;
+    min-height: 90px;
+    font-size: 14px;
+    flex-grow: 1;
+  }
+
+  p {
+    margin: 10px 0;
+    color: $color-gray-700;
+    font-size: 14px;
+
+    strong {
+      color: $color-primary-dark;
+      font-weight: 600;
+    }
+  }
+
+  .details-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: $color-primary;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s;
+
+    &:hover {
+      background: $color-primary-dark;
+      transform: scale(1.02);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// Stranicenje
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 40px auto;
+  padding: 25px;
+  background: $color-white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 600px;
+
+  button {
+    padding: 12px 24px;
+    background: $color-primary;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-dark;
+      transform: scale(1.05);
+    }
+
+    &:disabled {
+      background: $color-gray-400;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  #pageInfo {
+    font-weight: 600;
+    color: $color-primary-dark;
+    font-size: 16px;
+  }
+}
+
+// Modal za detalje ture
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+
+  .modal-content {
+    background-color: $color-white;
+    margin: 3% auto;
+    padding: 35px;
+    border: none;
+    border-radius: 16px;
+    width: 85%;
+    max-width: 950px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .close {
+    color: $color-gray-500;
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+
+    &:hover,
+    &:focus {
+      color: $color-primary;
+    }
+  }
+
+  h2 {
+    color: $color-primary;
+    margin-top: 0;
+    font-size: 2em;
+    font-weight: 600;
+  }
+
+  > p:first-of-type {
+    font-size: 16px;
+    line-height: 1.8;
+    color: $color-gray-800;
+  }
+
+  h3 {
+    color: $color-primary;
+    margin-top: 35px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid $color-primary;
+    padding-bottom: 12px;
+    font-size: 1.5em;
+  }
+
+  .keypoint-detail {
+    background: $color-secondary-light;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    border-left: 5px solid $color-primary;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+    h4 {
+      margin-top: 0;
+      color: $color-primary;
+      font-size: 1.3em;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 12px 0;
+      line-height: 1.7;
+      color: $color-gray-800;
+      
+      strong {
+        color: $color-primary-dark;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+  }
+}
+
+// Responsive za manje ekrane
+@media (max-width: 768px) {
+  .tour-controls {
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+
+    .sort-controls, .pagination-controls {
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  #toursCardsContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 10px;
+  }
+
+  .modal .modal-content {
+    width: 95%;
+    margin: 10% auto;
+    padding: 20px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 15px;
+
+    button {
+      padding: 10px 18px;
+    }
+  }
+}
