@@ -1,4 +1,4 @@
-import { Tour } from "../model/tour.model";
+import { Tour, TourResults } from "../model/tour.model";
 export class TourService {
   private apiUrl: string;
 
@@ -25,6 +25,41 @@ export class TourService {
       })
       .catch((error) => {
         console.log("Error creating tour:", error.status, error.message);
+        throw error;
+      });
+  }
+
+  getAllForGuide(guideId: number): Promise<TourResults> {
+    const url = `${this.apiUrl}?guideId=${guideId}`;
+    return fetch(url, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+        return response.json();
+      })
+      .then((rawData) => {
+        const extractedData = rawData.data;
+
+        if (extractedData !== undefined) {
+          return {
+            data: extractedData,
+            totalCount: rawData.totalCount,
+          } as TourResults;
+        } else {
+          return {
+            data: rawData,
+            totalCount: rawData.length,
+          } as TourResults;
+        }
+      })
+      .catch((error) => {
+        console.log("Error fetching tours:", error.status, error.message);
         throw error;
       });
   }
