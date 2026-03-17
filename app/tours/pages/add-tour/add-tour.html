@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../styles/global.scss" />
+    <link rel="stylesheet" href="add-tour.scss" />
+    <script type="module" src="add-tour.ts"></script>
+    <title>GastroTrip - Add Tour</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="/index.html">Home</a></li>
+        <li class="nav-item">
+          <a href="/app/tours/pages/add-tour/add-tour.html">Add Tour</a>
+        </li>
+        <!-- <li class="nav-item" id="login">
+          <a href="users/pages/login/login.html">Login</a>
+        </li>
+        <li class="nav-item" id="logout"><a href="index.html">Logout</a></li> -->
+      </ul>
+    </nav>
+    <div class="tour-form-container">
+      <h2>Create a New Tour</h2>
+      <form id="addTourForm">
+        <label for="name">Tour Name:</label>
+        <input type="text" name="name" id="name" required />
+        <label for="description">Description:</label>
+        <input type="text" name="description" id="description" required />
+        <label for="dateTime">Date and Time:</label>
+        <input type="datetime-local" name="dateTime" id="dateTime" required />
+        <label for="maxGuests">Maximum Guests:</label>
+        <input type="number" name="maxGuests" id="maxGuests" min="1" required />
+        <div class="button-group">
+          <button type="button" id="submitBtn">Add Tour</button>
+          <button type="button" id="cancelBtn" class="cancel-button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
