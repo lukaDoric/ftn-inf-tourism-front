@@ -45,6 +45,21 @@
       color: #333;
     }
   }
+  .status-text {
+    font-weight: bold;
+
+    &.status-objavljeno {
+      color: #28a745;
+    }
+
+    &.status-otkazano {
+      color: #dc3545;
+    }
+
+    &.status-u-pripremi {
+      color: #ffc107;
+    }
+  }
 
   .tour-actions {
     margin-top: auto;

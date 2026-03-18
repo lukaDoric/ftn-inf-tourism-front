@@ -52,6 +52,21 @@ function loadTours(): void {
         guests.innerHTML = `<strong>Max Guests:</strong> ${tour.maxGuests}`;
         card.appendChild(guests);
 
+        const statusLabel = document.createElement("p");
+        const trenutniStatus = tour.status ? tour.status : "u pripremi";
+        statusLabel.innerHTML = `<strong>Status:</strong> <span class="status-text">${trenutniStatus}</span>`;
+        const statusSpan = statusLabel.querySelector(
+          ".status-text",
+        ) as HTMLElement;
+        if (trenutniStatus === "objavljeno") {
+          statusSpan.classList.add("status-objavljeno");
+        } else if (trenutniStatus === "otkazano") {
+          statusSpan.classList.add("status-otkazano");
+        } else {
+          statusSpan.classList.add("status-u-pripremi");
+        }
+        card.appendChild(statusLabel);
+
         const actionsDiv = document.createElement("div");
         actionsDiv.className = "tour-actions";
 

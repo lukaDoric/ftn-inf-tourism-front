@@ -14,6 +14,10 @@ function initializeForm(): void {
   if (tourId) {
     if (formTitle) formTitle.textContent = "Update Your Tour";
     if (submitBtn) submitBtn.textContent = "Save changes";
+    const statusContainer = document.querySelector(
+      "#statusContainer",
+    ) as HTMLDivElement;
+    if (statusContainer) statusContainer.style.display = "flex";
 
     tourService
       .getById(parseInt(tourId))
@@ -26,6 +30,12 @@ function initializeForm(): void {
         const formattedDate = tour.dateTime.substring(0, 16);
         (document.querySelector("#dateTime") as HTMLInputElement).value =
           formattedDate;
+        const statusSelect = document.querySelector(
+          "#status",
+        ) as HTMLSelectElement;
+        if (statusSelect && tour.status) {
+          statusSelect.value = tour.status;
+        }
       })
       .catch((error) => {
         alert("Failed to load tour details.");
@@ -66,6 +76,7 @@ function collectData(): Tour | null {
     alert("Please fill in all fields");
     return;
   }
+  const status = (document.querySelector("#status") as HTMLSelectElement).value;
   const dateTime = dateTimeRaw + ":00";
   const maxGuests = parseInt(maxGuestsString);
   const guideId = parseInt(guideIdString);
@@ -76,6 +87,7 @@ function collectData(): Tour | null {
     dateTime: dateTime,
     maxGuests: maxGuests,
     guideId: guideId,
+    status: status,
   };
 }
 
