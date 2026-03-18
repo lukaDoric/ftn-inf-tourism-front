@@ -63,4 +63,63 @@ export class TourService {
         throw error;
       });
   }
+
+  getById(id: number): Promise<Tour> {
+    return fetch(this.apiUrl + "/" + id)
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+        return response.json();
+      })
+      .then((tour: Tour) => {
+        return tour;
+      })
+      .catch((error) => {
+        console.log("Error fetching tour: ", error.status, error.message);
+        throw error;
+      });
+  }
+
+  update(tour: Tour): Promise<Tour> {
+    return fetch(this.apiUrl + "/" + tour.id, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(tour),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+        return response.json();
+      })
+      .then((updatedTour: Tour) => {
+        return updatedTour;
+      })
+      .catch((error) => {
+        console.log("Error updating tour: ", error.status, error.message);
+        throw error;
+      });
+  }
+
+  delete(id: number): Promise<void> {
+    return fetch(this.apiUrl + "/" + id, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+      })
+      .catch((error) => {
+        console.log("Error deleting tour: ", error.status, error.message);
+        throw error;
+      });
+  }
 }

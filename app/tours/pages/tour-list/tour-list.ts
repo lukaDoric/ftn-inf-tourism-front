@@ -58,13 +58,34 @@ function loadTours(): void {
         const editButton = document.createElement("button");
         editButton.className = "btn-edit";
         editButton.textContent = "Edit";
-        //TODO: ButtonEdit LOGIKA
+        editButton.addEventListener("click", () => {
+          if (tour.id) {
+            window.location.href = `/tours/pages/add-tour/add-tour.html?id=${tour.id}`;
+          }
+        });
         actionsDiv.appendChild(editButton);
 
         const deleteButton = document.createElement("button");
         deleteButton.className = "btn-delete";
         deleteButton.textContent = "Delete";
-        //TODO: ButtonDelete LOGIKA
+        deleteButton.addEventListener("click", () => {
+          if (tour.id) {
+            const confirmDelete = confirm(
+              `Are you sure you want to delete ${tour.name}?`,
+            );
+            if (confirmDelete) {
+              tourService
+                .delete(tour.id)
+                .then(() => {
+                  card.remove();
+                })
+                .catch((error) => {
+                  alert("Failed to delete tour.");
+                  console.error(error.status, error.message);
+                });
+            }
+          }
+        });
         actionsDiv.appendChild(deleteButton);
 
         card.appendChild(actionsDiv);
