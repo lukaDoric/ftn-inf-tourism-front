@@ -1,3 +1,4 @@
+import { initAuth } from "../../../auth";
 import { Tour } from "../../model/tour.model";
 import { TourService } from "../../service/tour.service";
 
@@ -60,7 +61,7 @@ function collectData(): Tour | null {
   const guideIdString = localStorage.getItem("id");
   if (!guideIdString) {
     alert("You must be logged in to create a tour!");
-    return;
+    return null;
   }
   const name = (document.querySelector("#name") as HTMLInputElement).value;
   const description = (
@@ -74,7 +75,7 @@ function collectData(): Tour | null {
 
   if (!name || !description || !dateTimeRaw || !maxGuestsString) {
     alert("Please fill in all fields");
-    return;
+    return null;
   }
   const status = (document.querySelector("#status") as HTMLSelectElement).value;
   const dateTime = dateTimeRaw + ":00";
@@ -126,45 +127,6 @@ function updateTour(): void {
 }
 
 //LOGIN
-const loginLink = document.querySelector("#login") as HTMLElement;
-const logoutLink = document.querySelector("#logout") as HTMLElement;
 
-function setUserLoginState(isLoggedIn: boolean) {
-  if (loginLink && logoutLink) {
-    if (isLoggedIn) {
-      loginLink.style.display = "none";
-      logoutLink.style.display = "block";
-    } else {
-      loginLink.style.display = "block";
-      logoutLink.style.display = "none";
-    }
-  }
-}
-
-function handleLogout() {
-  localStorage.removeItem("username");
-  localStorage.removeItem("role");
-  localStorage.removeItem("id");
-
-  setUserLoginState(false);
-
-  window.location.href = "/index.html";
-}
-
-function checkLoginStatus() {
-  const username = localStorage.getItem("username");
-  if (username) {
-    setUserLoginState(true);
-  } else {
-    setUserLoginState(false);
-  }
-}
-
-const logoutElement = document.querySelector("#logout");
-if (logoutElement) {
-  logoutElement.addEventListener("click", handleLogout);
-}
-
-checkLoginStatus();
-
-document.addEventListener("DOMContentLoaded", initializeForm);
+initAuth();
+initializeForm();

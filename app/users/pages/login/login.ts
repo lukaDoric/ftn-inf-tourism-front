@@ -1,19 +1,8 @@
+import { initAuth } from "../../../auth";
 import { UserService } from "../../service/user.service";
 
 const userService = new UserService();
-const loginLink = document.querySelector("#login") as HTMLElement;
-const logoutLink = document.querySelector("#logout") as HTMLElement;
 const submitButton = document.querySelector("#submit") as HTMLElement;
-
-function setUserLoginState(isLoggedIn: boolean) {
-  if (isLoggedIn) {
-    loginLink.style.display = "none";
-    logoutLink.style.display = "block";
-  } else {
-    loginLink.style.display = "block";
-    logoutLink.style.display = "none";
-  }
-}
 
 function handleLogin(event: Event) {
   event.preventDefault();
@@ -29,36 +18,16 @@ function handleLogin(event: Event) {
       localStorage.setItem("username", user.username);
       localStorage.setItem("role", user.role);
       localStorage.setItem("id", user.id.toString());
-      setUserLoginState(true);
+      initAuth();
+      window.location.href = "/index.html";
     })
     .catch((error) => {
       console.error("Login failed", error.message);
+      alert("Login failed. Please check your credentials.");
     });
-}
-
-function handleLogout() {
-  localStorage.removeItem("username");
-  localStorage.removeItem("role");
-  localStorage.removeItem("id");
-  setUserLoginState(false);
-}
-
-function checkLoginStatus() {
-  const username = localStorage.getItem("username");
-  if (username) {
-    setUserLoginState(true);
-  } else {
-    setUserLoginState(false);
-  }
 }
 
 if (submitButton) {
   submitButton.addEventListener("click", handleLogin);
 }
-
-const logoutElement = document.querySelector("#logout");
-if (logoutElement) {
-  logoutElement.addEventListener("click", handleLogout);
-}
-
-checkLoginStatus();
+initAuth();
