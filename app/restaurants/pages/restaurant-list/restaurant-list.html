@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GastroTrip - My Restaurants</title>
+    <link rel="stylesheet" href="restaurant-list.scss" />
+    <script type="module" src="restaurant-list.ts"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="/index.html">Home</a></li>
+        <li class="nav-item" id="nav-add-restaurant">
+          <a href="/restaurants/pages/add-restaurant/add-restaurant.html">Add Restaurant</a>
+        </li>
+
+        <li class="nav-item" id="nav-my-restaurants">
+          <a href="/restaurants/pages/restaurant-list/restaurant-list.html">My Restaurants</a>
+        </li>
+        <li class="nav-item" id="login">
+          <a href="/users/pages/login/login.html">Login</a>
+        </li>
+        <li class="nav-item" id="logout"><a href="/index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <div class="list-container">
+      <h2>My Restaurants</h2>
+      <div id="restaurantsContainer" class="restaurants-container"></div>
+    </div>
+  </body>
+</html>

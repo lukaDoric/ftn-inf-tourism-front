@@ -1,6 +1,6 @@
 @import "../../../styles/global.scss";
 
-.tour-form-container {
+.restaurant-form-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -16,6 +16,7 @@
     width: 400px;
   }
 }
+
 .button-group {
   display: flex;
   gap: 10px;
