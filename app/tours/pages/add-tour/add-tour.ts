@@ -68,7 +68,7 @@ function collectData(): Tour | null {
   }
   const name = (document.querySelector("#name") as HTMLInputElement).value;
   const description = (
-    document.querySelector("#description") as HTMLInputElement
+    document.querySelector("#description") as HTMLTextAreaElement
   ).value;
   const dateTimeRaw = (document.querySelector("#dateTime") as HTMLInputElement)
     .value;
